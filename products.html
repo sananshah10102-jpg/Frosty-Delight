@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - Frosty Delight</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#ffffff;
+    color:black;
+}
+
+/* HEADER */
+
+header{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:35px;
+    font-weight:bold;
+    color:#090a08;
+}
+
+nav a{
+    text-decoration:none;
+    margin-left:25px;
+    color:black;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#bdbdbd;
+}
+
+/* HERO */
+
+.hero{
+    width:100%;
+    height:45vh;
+    background:linear-gradient(to right,#d4d4d4,#e2e2e1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:55px;
+    color:#ea4848;
+}
+
+/* PRODUCTS */
+
+.products{
+    padding:100px 8%;
+}
+
+.products-title{
+    text-align:center;
+    font-size:55px;
+    color:#0b0c08;
+    margin-bottom:60px;
+}
+
+.product-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.product-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+    text-align:center;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+}
+
+.product-card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.product-card h2{
+    margin-top:20px;
+    color:#030303;
+    font-size:30px;
+}
+
+.product-card p{
+    padding:15px 20px;
+    line-height:28px;
+}
+
+.price{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.cart-btn{
+    background:#c8e6a0;
+    color:black;
+    border:none;
+    padding:14px 28px;
+    border-radius:30px;
+    cursor:pointer;
+    margin-bottom:25px;
+    font-size:17px;
+    transition:0.3s;
+}
+
+.cart-btn:hover{
+    background:#b7d77a;
+}
+
+/* FOOTER */
+
+footer{
+    background:#080a06;
+    color:rgb(255, 252, 252);
+    text-align:center;
+    padding:30px;
+    margin-top:50px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+header{
+    flex-direction:column;
+}
+
+nav{
+    margin-top:15px;
+}
+
+nav a{
+    margin:0 10px;
+}
+
+.hero h1{
+    font-size:45px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">Frosty Delight</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="flavors.html">Flavors</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Our Ice Cream Products</h1>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products">
+
+<h2 class="products-title">Best Selling Ice Cream</h2>
+
+<div class="product-container">
+
+<!-- PRODUCT 1 -->
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307">
+
+<h2>Vanilla Ice Cream</h2>
+
+<p>
+Fresh creamy vanilla flavor made with premium ingredients.
+</p>
+
+<div class="price">$12</div>
+
+<button class="cart-btn" onclick="addToCart('Vanilla Ice Cream',12)">
+Add To Cart
+</button>
+
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57">
+
+<h2>Strawberry Ice Cream</h2>
+
+<p>
+Sweet strawberry flavor with refreshing fruity taste.
+</p>
+
+<div class="price">$15</div>
+
+<button class="cart-btn" onclick="addToCart('Strawberry Ice Cream',12)">
+Add To Cart
+</button>
+
+</div>
+
+<!-- PRODUCT 3 -->
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371">
+
+<h2>Chocolate Ice Cream</h2>
+
+<p>
+Rich chocolate dessert made for chocolate lovers.
+</p>
+
+<div class="price">$18</div>
+
+<button class="cart-btn" onclick="addToCart('Vanilla Ice Cream',12)">
+Add To Cart
+</button>
+
+</div>
+
+<!-- PRODUCT 4 -->
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1488900128323-21503983a07e">
+
+<h2>Mango Ice Cream</h2>
+
+<p>
+Tropical mango flavor with delicious creamy texture.
+</p>
+
+<div class="price">$14</div>
+
+<button class="cart-btn" onclick="addToCart('Vanilla Ice Cream',12)">
+Add To Cart
+</button>
+
+</div>
+
+<!-- PRODUCT 5 -->
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1516559828984-fb3b99548b21">
+
+<h2>Blueberry Ice Cream</h2>
+
+<p>
+Smooth blueberry flavor filled with creamy sweetness.
+</p>
+
+<div class="price">$16</div>
+
+<button class="cart-btn" onclick="addToCart('Vanilla Ice Cream',12)">
+Add To Cart
+</button>
+
+</div>
+
+<!-- PRODUCT 6 -->
+
+<div class="product-card">
+
+<img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f">
+
+<h2>Mint Ice Cream</h2>
+
+<p>
+Cool mint flavor mixed with refreshing creamy taste.
+</p>
+
+<div class="price">$13</div>
+
+<button class="cart-btn" onclick="addToCart('Vanilla Ice Cream',12)">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 Frosty Delight | All Rights Reserved</p>
+
+</footer>
+
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name,price,image){
+
+let existingProduct = cart.find(item => item.name === name);
+
+if(existingProduct){
+
+existingProduct.quantity++;
+
+}else{
+
+cart.push({
+name:name,
+price:price,
+image:image,
+quantity:1
+});
+
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+alert(name + " added to cart!");
+
+}
+
+</script>
+</body>
+</html>
